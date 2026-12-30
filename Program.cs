@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 using MySqlConnector;
 using Telegram.Bot;
+using Telegram.Bot.Extensions;
 using Telegram.Bot.Types;
 
 
@@ -60,12 +61,28 @@ namespace FinanceBot
 
         static async Task HandleUpdateAsync(ITelegramBotClient telegramBot, Update update, CancellationToken cancellationToken)
         {
-            
+            if(update.Message is not {Text: { } messageText } message ) return;
+
+            long chatID = message.Chat.Id;
+            string? username = message.From?.Username;
+
+            Console.WriteLine($"Получено сообщение {message} от {username ?? "пользователя" } (chatID: {chatID})");
+
+            if(messageText == "/start")
+            {
+                await telegramBot.SendMessage(
+                    chatId: chatID,
+                    parseMode: Telegram.Bot.Types.Enums.ParseMode.Html,
+                    text: $"<b>Привет</b>, {username ?? "<i>друг</i>"}, Я – твой финансовый бот.",
+                    cancellationToken: cancellationToken
+                );
+            }
         }
 
-        static async Task ErrorUpdateAsync(ITelegramBotClient telegramBot, Exception exception, CancellationToken cancellationToken)
+        static Task ErrorUpdateAsync(ITelegramBotClient telegramBot, Exception exception, CancellationToken cancellationToken)
         {
-            
+            System.Console.WriteLine($"Ошибка TG API: {exception.Message}");
+            return Task.CompletedTask;
         }
     }
 }
