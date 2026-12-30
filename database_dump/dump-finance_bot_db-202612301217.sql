@@ -21,7 +21,7 @@ SET @@SESSION.SQL_LOG_BIN= 0;
 -- GTID state at the beginning of the backup 
 --
 
-SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '38a0ecee-ddf7-11f1-996b-7fee2b0dbe93:1-425';
+SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '38a0ecee-ddf7-11f1-996b-7fee2b0dbe93:1-426';
 
 --
 -- Table structure for table `accounts`
@@ -73,7 +73,7 @@ CREATE TABLE `classificator_categories` (
 
 LOCK TABLES `classificator_categories` WRITE;
 /*!40000 ALTER TABLE `classificator_categories` DISABLE KEYS */;
-INSERT INTO `classificator_categories` VALUES (1,1,'Еда'),(2,1,'Развлечения'),(3,1,'Транспорт'),(4,1,'Перевод'),(5,1,'Подписки'),(6,2,'Зарплата'),(7,2,'Перевод'),(8,2,'Продукты');
+INSERT INTO `classificator_categories` VALUES (1,1,'Еда'),(2,1,'Развлечения'),(3,1,'Транспорт'),(4,1,'Перевод'),(5,1,'Подписки'),(6,2,'Зарплата'),(7,2,'Перевод'),(8,1,'Продукты');
 /*!40000 ALTER TABLE `classificator_categories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -208,4 +208,4 @@ SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-29 23:23:54
+-- Dump completed on 2026-12-30 12:17:51
