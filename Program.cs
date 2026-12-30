@@ -1,5 +1,8 @@
 ﻿using Microsoft.Extensions.Configuration;
 using MySqlConnector;
+using Telegram.Bot;
+using Telegram.Bot.Types;
+
 
 namespace FinanceBot
 {
@@ -38,7 +41,31 @@ namespace FinanceBot
 
             }
 
+            string botToken = config["BotToken"]!;
+            var botClient = new TelegramBotClient(botToken);
+            var cts = new CancellationTokenSource();
 
+            botClient.StartReceiving(
+                updateHandler: HandleUpdateAsync,
+                errorHandler: ErrorUpdateAsync,
+                cancellationToken: cts.Token
+            );
+
+            var me = await botClient.GetMe();
+            Console.WriteLine($"Бот {me.Username} Запущен. Нажмите Enter для остановки...");
+            Console.ReadLine();
+            cts.Cancel();
+
+        }
+
+        static async Task HandleUpdateAsync(ITelegramBotClient telegramBot, Update update, CancellationToken cancellationToken)
+        {
+            
+        }
+
+        static async Task ErrorUpdateAsync(ITelegramBotClient telegramBot, Exception exception, CancellationToken cancellationToken)
+        {
+            
         }
     }
 }
