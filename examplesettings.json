@@ -1,0 +1,4 @@
+{
+    "BotToken": "YOUR_BOT_TOKEN_HERE",
+    "ConnectionString": "Server=YOUR_SERVER_NAME;Database=YOUR_DATABASE_NAME;User=YOUR_DB_USER;Password=YOUR_DB_PASSWORD;"
+}
