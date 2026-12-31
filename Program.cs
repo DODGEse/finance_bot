@@ -85,10 +85,10 @@ namespace FinanceBot
                     object? result = await command.ExecuteScalarAsync();
                     if (result == null)
                     {
-                        string insertNewUserQuery = "INSERT INTO users (telegram_id, username) VALUES (@tgID, @username)";
+                        string insertNewUserQuery = "INSERT INTO users (telegram_id, username) VALUES (@tgID, @username);";
                         await using MySqlCommand insertNewUserCommand = new MySqlCommand(insertNewUserQuery, connection);
                         insertNewUserCommand.Parameters.AddWithValue("@tgID", chatID);
-                        insertNewUserCommand.Parameters.AddWithValue("@username", username);
+                        insertNewUserCommand.Parameters.AddWithValue("@username", (object?)username ?? DBNull.Value);
                         int countAddedUsers = await insertNewUserCommand.ExecuteNonQueryAsync(cancellationToken);
 
                         if(countAddedUsers > 0)
