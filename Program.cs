@@ -85,23 +85,29 @@ namespace FinanceBot
                     object? result = await command.ExecuteScalarAsync();
                     if (result == null)
                     {
-                        string insertNewUserQuery = "INSERT INTO users (telegram_id, username) VALUES (@tgID, @username);";
+                        string insertNewUserQuery = "INSERT INTO users (telegram_id, username) VALUES (@tgID, @username); SELECT LAST_INSERT_ID();";
                         await using MySqlCommand insertNewUserCommand = new MySqlCommand(insertNewUserQuery, connection);
                         insertNewUserCommand.Parameters.AddWithValue("@tgID", chatID);
                         insertNewUserCommand.Parameters.AddWithValue("@username", (object?)username ?? DBNull.Value);
-                        int countAddedUsers = await insertNewUserCommand.ExecuteNonQueryAsync(cancellationToken);
+                        object? lastUser = await insertNewUserCommand.ExecuteScalarAsync();
 
-                        if(countAddedUsers > 0)
+                        if(lastUser != null)
                         {
+                            string createFirstAccountQuery = "INSERT INTO accounts (user_id, name, balance) VALUES (@user, 'Основной счет', 0)";
+                            await using MySqlCommand createFirstAccountCommand = new MySqlCommand(createFirstAccountQuery, connection);
+                            createFirstAccountCommand.Parameters.AddWithValue("@user", lastUser);
+                            await createFirstAccountCommand.ExecuteNonQueryAsync();
+
+
                             await telegramBot.SendMessage(
                                 chatId: chatID,
                                 text: "Профиль был успешно создан!",
                                 cancellationToken: cancellationToken
                             );
                         }
-                        else if(countAddedUsers == 0)
+                        else
                         {
-                            System.Console.WriteLine("Insert user exception. countAddedUsers = 0");
+                            System.Console.WriteLine("Insert user exception. lastUser == null");
                             await telegramBot.SendMessage(
                                 chatId: chatID,
                                 text: "Ошибка при добавлении. Скоро все починим...",
