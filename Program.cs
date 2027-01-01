@@ -23,6 +23,7 @@ namespace FinanceBot
             string botToken = config["BotToken"]!;
             var botClient = new TelegramBotClient(botToken);
             var cts = new CancellationTokenSource();
+            connectionString = config["ConnectionString"]!;
 
             botClient.StartReceiving(
                 updateHandler: HandleUpdateAsync,
