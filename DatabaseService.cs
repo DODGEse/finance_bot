@@ -63,21 +63,11 @@ public class DatabaseService
             await using MySqlConnection connection = new MySqlConnection(_connectionString);
             await connection.OpenAsync();
 
-            string userCheckQuery = "SELECT user_id FROM users WHERE telegram_id = @telegram_id";
+            string userCheckQuery = "SELECT a.balance FROM accounts a INNER JOIN users u ON u.user_id = a.user_id WHERE u.telegram_id = @telegram_id";
             await using MySqlCommand userCheckCommand = new MySqlCommand(userCheckQuery, connection);
             userCheckCommand.Parameters.AddWithValue("@telegram_id", chatID);
-            object? user = await userCheckCommand.ExecuteScalarAsync(cancellationToken);
-
-            if(user != null)
-            {
-                string checkBalanceQuery = "SELECT balance FROM accounts WHERE user_id = @user_id";
-
-                await using MySqlCommand checkBalanceCommand = new MySqlCommand(checkBalanceQuery, connection);
-                checkBalanceCommand.Parameters.AddWithValue("@user_id", user);
-                decimal result = Convert.ToDecimal(await checkBalanceCommand.ExecuteScalarAsync(cancellationToken));
-                return result;
-            }
-            else return 0;
+            decimal result = Convert.ToDecimal(await userCheckCommand.ExecuteScalarAsync(cancellationToken));
+            return result;
         }
         catch(Exception exception)
         {
