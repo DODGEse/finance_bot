@@ -61,7 +61,7 @@ public class DatabaseService
         try
         {
             await using MySqlConnection connection = new MySqlConnection(_connectionString);
-            await connection.OpenAsync();
+            await connection.OpenAsync(cancellationToken);
 
             string userCheckQuery = "SELECT a.balance FROM accounts a INNER JOIN users u ON u.user_id = a.user_id WHERE u.telegram_id = @telegram_id";
             await using MySqlCommand userCheckCommand = new MySqlCommand(userCheckQuery, connection);
