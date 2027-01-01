@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using FinanceBot.Services;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Primitives;
 using MySqlConnector;
 using Telegram.Bot;
@@ -46,60 +47,24 @@ namespace FinanceBot
 
             if(messageText == "/start")
             {
-                try
+                var dbService = new DatabaseService(connectionString);
+                bool result = await dbService.RegisterUserIfNotExistsAsync(chatID, username, cancellationToken);
+
+                if(result == true)
                 {
-                    await using MySqlConnection connection = new MySqlConnection(connectionString);
-                    await connection.OpenAsync(cancellationToken);
-
-                    string checkUserCommand = "SELECT * FROM users WHERE telegram_id = @tgID";
-                    await using MySqlCommand command = new MySqlCommand(checkUserCommand, connection);
-                    command.Parameters.AddWithValue("@tgID", chatID);
-
-                    object? result = await command.ExecuteScalarAsync();
-                    if (result == null)
-                    {
-                        string insertNewUserQuery = "INSERT INTO users (telegram_id, username) VALUES (@tgID, @username); SELECT LAST_INSERT_ID();";
-                        await using MySqlCommand insertNewUserCommand = new MySqlCommand(insertNewUserQuery, connection);
-                        insertNewUserCommand.Parameters.AddWithValue("@tgID", chatID);
-                        insertNewUserCommand.Parameters.AddWithValue("@username", (object?)username ?? DBNull.Value);
-                        object? lastUser = await insertNewUserCommand.ExecuteScalarAsync();
-
-                        if(lastUser != null)
-                        {
-                            string createFirstAccountQuery = "INSERT INTO accounts (user_id, name, balance) VALUES (@user, 'Основной счет', 0)";
-                            await using MySqlCommand createFirstAccountCommand = new MySqlCommand(createFirstAccountQuery, connection);
-                            createFirstAccountCommand.Parameters.AddWithValue("@user", lastUser);
-                            await createFirstAccountCommand.ExecuteNonQueryAsync();
-
-
-                            await telegramBot.SendMessage(
-                                chatId: chatID,
-                                text: "Профиль был успешно создан!",
-                                cancellationToken: cancellationToken
-                            );
-                        }
-                        else
-                        {
-                            System.Console.WriteLine("Insert user exception. lastUser == null");
-                            await telegramBot.SendMessage(
-                                chatId: chatID,
-                                text: "Ошибка при добавлении. Скоро все починим...",
-                                cancellationToken: cancellationToken
-                            );
-                        }
-                    }
-                    else
-                    {
-                        await telegramBot.SendMessage(
-                            chatId: chatID,
-                            text: $"С возвращением, {username}!",
-                            cancellationToken: cancellationToken
-                        );
-                    }
+                    await telegramBot.SendMessage(
+                        chatId: chatID,
+                        text: "Профиль успешно создан!",
+                        cancellationToken: cancellationToken
+                    );
                 }
-                catch (Exception ex)
+                else
                 {
-                    System.Console.WriteLine("Database exception. Message: " + ex.Message);
+                    await telegramBot.SendMessage(
+                        chatId: chatID,
+                        text: $"С возвращением, {username}",
+                        cancellationToken: cancellationToken
+                    );
                 }
             }
         }
