@@ -1,9 +1,11 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using FinanceBot.Services;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Primitives;
 using MySqlConnector;
 using Telegram.Bot;
 using Telegram.Bot.Extensions;
 using Telegram.Bot.Types;
+using Telegram.Bot.Types.ReplyMarkups;
 
 
 namespace FinanceBot
@@ -18,36 +20,11 @@ namespace FinanceBot
                 .SetBasePath(Directory.GetCurrentDirectory())
                 .AddJsonFile("appsettings.json")
                 .Build();
-
-            try
-            {
-                connectionString = config["ConnectionString"]!;
-
-                await using MySqlConnection connection = new MySqlConnection(connectionString);
-                await connection.OpenAsync();
-
-                string operation_type_query = "SELECT operation_type_id AS id, name AS type FROM classificator_operation_types";
-                await using MySqlCommand command = new MySqlCommand(operation_type_query, connection);
-                await using MySqlDataReader reader = await command.ExecuteReaderAsync();
-                
-                while (await reader.ReadAsync())
-                {
-                    int id = reader.GetInt32("id");
-                    string type = reader.GetString("type");
-                    Console.WriteLine($"ID: {id}, Type: {type}");
-                }
-
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Database Error: {ex.Message}");
-                return;
-
-            }
-
+            
             string botToken = config["BotToken"]!;
             var botClient = new TelegramBotClient(botToken);
             var cts = new CancellationTokenSource();
+            connectionString = config["ConnectionString"]!;
 
             botClient.StartReceiving(
                 updateHandler: HandleUpdateAsync,
@@ -59,75 +36,71 @@ namespace FinanceBot
             Console.WriteLine($"Бот {me.Username} Запущен. Нажмите Enter для остановки...");
             Console.ReadLine();
             cts.Cancel();
-
         }
 
         static async Task HandleUpdateAsync(ITelegramBotClient telegramBot, Update update, CancellationToken cancellationToken)
         {
             if(update.Message is not {Text: { } messageText } message ) return;
-
             long chatID = message.Chat.Id;
             string? username = message.From?.Username;
-
             Console.WriteLine($"Получено сообщение {messageText} от {username ?? "пользователя" } (chatID: {chatID})");
 
             if(messageText == "/start")
             {
-                try
+                var dbService = new DatabaseService(connectionString);
+                bool result = await dbService.RegisterUserIfNotExistsAsync(chatID, username, cancellationToken);
+
+                if(result == true)
                 {
-                    await using MySqlConnection connection = new MySqlConnection(connectionString);
-                    await connection.OpenAsync(cancellationToken);
-
-                    string checkUserCommand = "SELECT * FROM users WHERE telegram_id = @tgID";
-                    await using MySqlCommand command = new MySqlCommand(checkUserCommand, connection);
-                    command.Parameters.AddWithValue("@tgID", chatID);
-
-                    object? result = await command.ExecuteScalarAsync();
-                    if (result == null)
-                    {
-                        string insertNewUserQuery = "INSERT INTO users (telegram_id, username) VALUES (@tgID, @username); SELECT LAST_INSERT_ID();";
-                        await using MySqlCommand insertNewUserCommand = new MySqlCommand(insertNewUserQuery, connection);
-                        insertNewUserCommand.Parameters.AddWithValue("@tgID", chatID);
-                        insertNewUserCommand.Parameters.AddWithValue("@username", (object?)username ?? DBNull.Value);
-                        object? lastUser = await insertNewUserCommand.ExecuteScalarAsync();
-
-                        if(lastUser != null)
-                        {
-                            string createFirstAccountQuery = "INSERT INTO accounts (user_id, name, balance) VALUES (@user, 'Основной счет', 0)";
-                            await using MySqlCommand createFirstAccountCommand = new MySqlCommand(createFirstAccountQuery, connection);
-                            createFirstAccountCommand.Parameters.AddWithValue("@user", lastUser);
-                            await createFirstAccountCommand.ExecuteNonQueryAsync();
-
-
-                            await telegramBot.SendMessage(
-                                chatId: chatID,
-                                text: "Профиль был успешно создан!",
-                                cancellationToken: cancellationToken
-                            );
-                        }
-                        else
-                        {
-                            System.Console.WriteLine("Insert user exception. lastUser == null");
-                            await telegramBot.SendMessage(
-                                chatId: chatID,
-                                text: "Ошибка при добавлении. Скоро все починим...",
-                                cancellationToken: cancellationToken
-                            );
-                        }
-                    }
-                    else
-                    {
-                        await telegramBot.SendMessage(
-                            chatId: chatID,
-                            text: $"С возвращением, {username}!",
-                            cancellationToken: cancellationToken
-                        );
-                    }
+                    await telegramBot.SendMessage(
+                        chatId: chatID,
+                        text: "Профиль успешно создан!",
+                        cancellationToken: cancellationToken
+                    );
                 }
-                catch (Exception ex)
+                else
                 {
-                    System.Console.WriteLine("Database exception. Message: " + ex.Message);
+                    await telegramBot.SendMessage(
+                        chatId: chatID,
+                        text: $"С возвращением, {username}",
+                        cancellationToken: cancellationToken
+                    );
                 }
+
+                var mainMenu = new ReplyKeyboardMarkup(new[]
+                {
+                    new KeyboardButton[] {"+ Доход", "+ Расход"},
+                    new KeyboardButton[] {"Показать баланс"}
+                })
+                {
+                    ResizeKeyboard = true
+                };
+
+                await telegramBot.SendMessage(
+                    chatId: chatID,
+                    text: "Выберите действие:",
+                    cancellationToken: cancellationToken,
+                    replyMarkup: mainMenu
+                );
+            }
+            else if(messageText == "+ Доход")
+            {
+                
+            }
+            else if(messageText == "+ Расход")
+            {
+                
+            }
+            else if(messageText == "Показать баланс")
+            {
+                var dbService = new DatabaseService(connectionString);
+                decimal returnedBalance = await dbService.CheckAccountBalance(chatID, cancellationToken);
+
+                await telegramBot.SendMessage(
+                text: $"Ваш баланc = {returnedBalance}",
+                cancellationToken: cancellationToken,
+                chatId: chatID
+                );
             }
         }
 
