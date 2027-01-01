@@ -18,33 +18,7 @@ namespace FinanceBot
                 .SetBasePath(Directory.GetCurrentDirectory())
                 .AddJsonFile("appsettings.json")
                 .Build();
-
-            try
-            {
-                connectionString = config["ConnectionString"]!;
-
-                await using MySqlConnection connection = new MySqlConnection(connectionString);
-                await connection.OpenAsync();
-
-                string operation_type_query = "SELECT operation_type_id AS id, name AS type FROM classificator_operation_types";
-                await using MySqlCommand command = new MySqlCommand(operation_type_query, connection);
-                await using MySqlDataReader reader = await command.ExecuteReaderAsync();
-                
-                while (await reader.ReadAsync())
-                {
-                    int id = reader.GetInt32("id");
-                    string type = reader.GetString("type");
-                    Console.WriteLine($"ID: {id}, Type: {type}");
-                }
-
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Database Error: {ex.Message}");
-                return;
-
-            }
-
+            
             string botToken = config["BotToken"]!;
             var botClient = new TelegramBotClient(botToken);
             var cts = new CancellationTokenSource();
@@ -65,7 +39,6 @@ namespace FinanceBot
         static async Task HandleUpdateAsync(ITelegramBotClient telegramBot, Update update, CancellationToken cancellationToken)
         {
             if(update.Message is not {Text: { } messageText } message ) return;
-
             long chatID = message.Chat.Id;
             string? username = message.From?.Username;
 
