@@ -5,6 +5,7 @@ using MySqlConnector;
 using Telegram.Bot;
 using Telegram.Bot.Extensions;
 using Telegram.Bot.Types;
+using Telegram.Bot.Types.ReplyMarkups;
 
 
 namespace FinanceBot
@@ -65,6 +66,41 @@ namespace FinanceBot
                         cancellationToken: cancellationToken
                     );
                 }
+
+                var mainMenu = new ReplyKeyboardMarkup(new[]
+                {
+                    new KeyboardButton[] {"+ Доход", "+ Расход"},
+                    new KeyboardButton[] {"Показать баланс"}
+                })
+                {
+                    ResizeKeyboard = true
+                };
+
+                await telegramBot.SendMessage(
+                    chatId: chatID,
+                    text: "Выберите действие:",
+                    cancellationToken: cancellationToken,
+                    replyMarkup: mainMenu
+                );
+            }
+            else if(messageText == "+ Доход")
+            {
+                
+            }
+            else if(messageText == "+ Расход")
+            {
+                
+            }
+            else if(messageText == "Показать баланс")
+            {
+                var dbService = new DatabaseService(connectionString);
+                decimal returnedBalance = await dbService.CheckAccountBalance(chatID, cancellationToken);
+
+                await telegramBot.SendMessage(
+                text: $"Ваш баланc = {returnedBalance}",
+                cancellationToken: cancellationToken,
+                chatId: chatID
+                );
             }
         }
 

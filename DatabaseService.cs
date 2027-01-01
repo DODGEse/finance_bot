@@ -56,11 +56,12 @@ public class DatabaseService
         }
     }
 
-    public async Task CheckAccountBalance(long chatID, CancellationToken cancellationToken)
+    public async Task<decimal> CheckAccountBalance(long chatID, CancellationToken cancellationToken)
     {
         try
         {
             await using MySqlConnection connection = new MySqlConnection(_connectionString);
+            await connection.OpenAsync();
 
             string userCheckQuery = "SELECT user_id FROM users WHERE telegram_id = @telegram_id";
             await using MySqlCommand userCheckCommand = new MySqlCommand(userCheckQuery, connection);
@@ -73,12 +74,15 @@ public class DatabaseService
 
                 await using MySqlCommand checkBalanceCommand = new MySqlCommand(checkBalanceQuery, connection);
                 checkBalanceCommand.Parameters.AddWithValue("@user_id", user);
-                await checkBalanceCommand.ExecuteNonQueryAsync(cancellationToken);
+                decimal result = Convert.ToDecimal(await checkBalanceCommand.ExecuteScalarAsync(cancellationToken));
+                return result;
             }
+            else return 0;
         }
         catch(Exception exception)
         {
             ShowDatabaseExceptionMessage(exception);
+            return 0;
         }
     }
 
