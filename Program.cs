@@ -34,7 +34,6 @@ namespace FinanceBot
             Console.WriteLine($"Бот {me.Username} Запущен. Нажмите Enter для остановки...");
             Console.ReadLine();
             cts.Cancel();
-
         }
 
         static async Task HandleUpdateAsync(ITelegramBotClient telegramBot, Update update, CancellationToken cancellationToken)
@@ -42,7 +41,6 @@ namespace FinanceBot
             if(update.Message is not {Text: { } messageText } message ) return;
             long chatID = message.Chat.Id;
             string? username = message.From?.Username;
-
             Console.WriteLine($"Получено сообщение {messageText} от {username ?? "пользователя" } (chatID: {chatID})");
 
             if(messageText == "/start")

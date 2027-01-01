@@ -49,4 +49,19 @@ public class DatabaseService
             return false;
         }
     }
+
+    public async Task CheckAccountBalance()
+    {
+        
+    }
+
+    public async Task AddIncome()
+    {
+        
+    }
+
+    public async Task AddExpense()
+    {
+        
+    }
 }
