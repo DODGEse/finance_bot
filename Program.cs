@@ -53,10 +53,10 @@ namespace FinanceBot
                     commandHandler.OnStartAsync(telegramBot, _dbService, chatID, username, cancellationToken);
                     break;
                 case "+ Доход":
-                    commandHandler.OnIncomeAsync();
+                    commandHandler.OnIncomeAsync(telegramBot, _dbService, chatID, username, cancellationToken);
                     break;
                 case "+ Расход":
-                    commandHandler.OnExpenseAsync();
+                    commandHandler.OnExpenseAsync(telegramBot, _dbService, chatID, username, cancellationToken);
                     break;
                 case "Показать баланс":
                     commandHandler.OnCheckAccountBalanceAsync(telegramBot, _dbService, chatID, cancellationToken);

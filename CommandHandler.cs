@@ -47,7 +47,7 @@ public class CommandHandler
 
     public void OnIncomeAsync(ITelegramBotClient telegramBot, DatabaseService dbService, long chatID, string? username, CancellationToken cancellationToken)
     {
-
+        
     }
 
     public void OnExpenseAsync(ITelegramBotClient telegramBot, DatabaseService dbService, long chatID, string? username, CancellationToken cancellationToken)
