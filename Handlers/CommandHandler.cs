@@ -2,7 +2,7 @@ using FinanceBot.Services;
 using Telegram.Bot;
 using Telegram.Bot.Types.ReplyMarkups;
 
-namespace FinanceBot.CommandHandler;
+namespace FinanceBot.Handlers;
 
 public class CommandHandler
 {
