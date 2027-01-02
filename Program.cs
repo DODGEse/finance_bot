@@ -7,7 +7,7 @@ using Telegram.Bot;
 using Telegram.Bot.Extensions;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.ReplyMarkups;
-using FinanceBot.CommandHandler;
+using FinanceBot.Handlers;
 
 
 namespace FinanceBot
@@ -44,7 +44,7 @@ namespace FinanceBot
             if (update.Message is not { Text: { } messageText } message) return;
             long chatID = message.Chat.Id;
             string? username = message.From?.Username;
-            CommandHandler.CommandHandler commandHandler = new CommandHandler.CommandHandler();
+            CommandHandler commandHandler = new CommandHandler();
             Console.WriteLine($"Получено сообщение {messageText} от {username ?? "пользователя"} (chatID: {chatID})");
 
             switch (messageText)
