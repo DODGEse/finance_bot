@@ -7,6 +7,7 @@ using Telegram.Bot;
 using Telegram.Bot.Extensions;
 using Telegram.Bot.Types;
 using Telegram.Bot.Types.ReplyMarkups;
+using FinanceBot.CommandHandler;
 
 
 namespace FinanceBot
@@ -43,60 +44,23 @@ namespace FinanceBot
             if (update.Message is not { Text: { } messageText } message) return;
             long chatID = message.Chat.Id;
             string? username = message.From?.Username;
+            CommandHandler.CommandHandler commandHandler = new CommandHandler.CommandHandler();
             Console.WriteLine($"Получено сообщение {messageText} от {username ?? "пользователя"} (chatID: {chatID})");
 
             switch (messageText)
             {
                 case "/start":
-                    
-                    bool result = await _dbService.RegisterUserIfNotExistsAsync(chatID, username, cancellationToken);
-
-                    if (result == true)
-                    {
-                        await telegramBot.SendMessage(
-                            chatId: chatID,
-                            text: "Профиль успешно создан!",
-                            cancellationToken: cancellationToken
-                        );
-                    }
-                    else
-                    {
-                        await telegramBot.SendMessage(
-                            chatId: chatID,
-                            text: $"С возвращением, {username}",
-                            cancellationToken: cancellationToken
-                        );
-                    }
-
-                    var mainMenu = new ReplyKeyboardMarkup(new[]
-                    {
-                    new KeyboardButton[] {"+ Доход", "+ Расход"},
-                    new KeyboardButton[] {"Показать баланс"}
-                })
-                    {
-                        ResizeKeyboard = true
-                    };
-
-                    await telegramBot.SendMessage(
-                        chatId: chatID,
-                        text: "Выберите действие:",
-                        cancellationToken: cancellationToken,
-                        replyMarkup: mainMenu
-                    );
+                    commandHandler.OnStartAsync(telegramBot, _dbService, chatID, username, cancellationToken);
                     break;
                 case "+ Доход":
-                break;
+                    commandHandler.OnIncomeAsync();
+                    break;
                 case "+ Расход":
-                break;
+                    commandHandler.OnExpenseAsync();
+                    break;
                 case "Показать баланс":
-                decimal returnedBalance = await _dbService.CheckAccountBalance(chatID, cancellationToken);
-
-                await telegramBot.SendMessage(
-                text: $"Ваш баланc = {returnedBalance}",
-                cancellationToken: cancellationToken,
-                chatId: chatID
-                );
-                break;
+                    commandHandler.OnCheckAccountBalanceAsync(telegramBot, _dbService, chatID, cancellationToken);
+                    break;
             }
         }
 
