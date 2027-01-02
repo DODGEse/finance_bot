@@ -80,7 +80,10 @@ public class DatabaseService
     {
         try
         {
-            
+            await using MySqlConnection connection = new MySqlConnection(_connectionString);
+            await connection.OpenAsync(cancellationToken);
+
+            //string insertIncomeQuery = "INSERT INTO OPERATIONS"
         }
         catch(Exception exception)
         {
