@@ -6,7 +6,7 @@ namespace FinanceBot.CommandHandler;
 
 public class CommandHandler
 {
-    async public void OnStartAsync(ITelegramBotClient telegramBot, DatabaseService dbService, long chatID, string? username, CancellationToken cancellationToken)
+    async public Task OnStartAsync(ITelegramBotClient telegramBot, DatabaseService dbService, long chatID, string? username, CancellationToken cancellationToken)
     {
 
         bool result = await dbService.RegisterUserIfNotExistsAsync(chatID, username, cancellationToken);
@@ -45,17 +45,17 @@ public class CommandHandler
         );
     }
 
-    public void OnIncomeAsync(ITelegramBotClient telegramBot, DatabaseService dbService, long chatID, string? username, CancellationToken cancellationToken)
+    public async Task OnIncomeAsync(ITelegramBotClient telegramBot, DatabaseService dbService, long chatID, string? username, CancellationToken cancellationToken)
     {
         
     }
 
-    public void OnExpenseAsync(ITelegramBotClient telegramBot, DatabaseService dbService, long chatID, string? username, CancellationToken cancellationToken)
+    public async Task OnExpenseAsync(ITelegramBotClient telegramBot, DatabaseService dbService, long chatID, string? username, CancellationToken cancellationToken)
     {
 
     }
 
-    async public void OnCheckAccountBalanceAsync(ITelegramBotClient telegramBot, DatabaseService dbService, long chatID, CancellationToken cancellationToken)
+    async public Task OnCheckAccountBalanceAsync(ITelegramBotClient telegramBot, DatabaseService dbService, long chatID, CancellationToken cancellationToken)
     {
         decimal returnedBalance = await dbService.CheckAccountBalance(chatID, cancellationToken);
 
