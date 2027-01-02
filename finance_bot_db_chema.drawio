@@ -1,10 +1,10 @@
 <mxfile host="Electron">
   <diagram name="Страница-1" id="HMxvlDjIzO-9jXgE4X4p">
-    <mxGraphModel dx="1296" dy="958" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1092" dy="806" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="qMF2qMWdaedG-muUvpXa-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Сущности.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;1. Пользователь&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;2. Счета&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;3. Доходы&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;4. Расходы&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;5. Подписки&lt;/div&gt;" vertex="1">
+        <mxCell id="qMF2qMWdaedG-muUvpXa-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Сущности.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;1. Пользователb&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;2. Счета&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;3. Доходы&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;4. Расходы&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;5. Подписки&lt;/div&gt;" vertex="1">
           <mxGeometry height="120" width="100" x="40" y="40" as="geometry" />
         </mxCell>
         <mxCell id="z10HmtWF31_7h5RLLWs3-2" edge="1" parent="1" source="qMF2qMWdaedG-muUvpXa-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=ERoneToMany;endFill=0;startArrow=ERmandOne;startFill=0;" target="qMF2qMWdaedG-muUvpXa-7">

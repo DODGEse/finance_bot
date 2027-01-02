@@ -1,0 +1,54 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="HMxvlDjIzO-9jXgE4X4p">
+    <mxGraphModel dx="1296" dy="958" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="qMF2qMWdaedG-muUvpXa-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Сущности.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;1. Пользователь&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;2. Счета&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;3. Доходы&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;4. Расходы&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;5. Подписки&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="100" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="z10HmtWF31_7h5RLLWs3-2" edge="1" parent="1" source="qMF2qMWdaedG-muUvpXa-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=ERoneToMany;endFill=0;startArrow=ERmandOne;startFill=0;" target="qMF2qMWdaedG-muUvpXa-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qMF2qMWdaedG-muUvpXa-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Пользователи.&lt;div&gt;_____________&lt;/div&gt;&lt;div&gt;ИД_пользователя(ПК)&lt;/div&gt;&lt;div&gt;никнейм (varchar 100, nullable)&lt;/div&gt;&lt;div&gt;ТГ_ИД (UNIQUE BIGINT, not null)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="840" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="qMF2qMWdaedG-muUvpXa-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Операции.&lt;div&gt;_____________&lt;/div&gt;&lt;div&gt;ИД_Операции (ПК)&lt;/div&gt;&lt;div&gt;ИД_Счета (ВК)&lt;/div&gt;&lt;div&gt;Тип операции (ВК)&lt;/div&gt;&lt;div&gt;&lt;div&gt;Сумма&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;(decimal 12, 2 check &amp;gt; 0)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Название (varchar 100 not null)&lt;/div&gt;&lt;div&gt;Категория (ВК) (int not null)&lt;/div&gt;&lt;div&gt;Дата (datetime not null)&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="200" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="z10HmtWF31_7h5RLLWs3-5" edge="1" parent="1" source="qMF2qMWdaedG-muUvpXa-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;endArrow=ERoneToMany;endFill=0;startArrow=ERmandOne;startFill=0;" target="qMF2qMWdaedG-muUvpXa-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qMF2qMWdaedG-muUvpXa-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;Счета.&lt;/div&gt;&lt;div&gt;_____________&lt;/div&gt;&lt;div&gt;ИД_счета (ПК)&lt;/div&gt;&lt;div&gt;ИД_пользователя (ВК)&lt;/div&gt;&lt;div&gt;Название Счета&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;(varchar 100, not null)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Баланс&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;(decimal 12, 2)&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="520" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="z10HmtWF31_7h5RLLWs3-3" edge="1" parent="1" source="qMF2qMWdaedG-muUvpXa-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;startArrow=ERoneToMany;startFill=0;endArrow=ERmandOne;endFill=0;" target="qMF2qMWdaedG-muUvpXa-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qMF2qMWdaedG-muUvpXa-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Подписки.&lt;div&gt;_____________&lt;/div&gt;&lt;div&gt;ИД_Подписки (ПК)&lt;/div&gt;&lt;div&gt;ИД_Счета (ВК)&lt;/div&gt;&lt;div&gt;&lt;div&gt;Сумма&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;(decimal 12, 2 check &amp;gt;0)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Название (varchar 100 not null)&lt;/div&gt;&lt;div&gt;Категория (ВК) (int not null)&lt;/div&gt;&lt;div&gt;Дата списания (date not null)&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="840" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="z10HmtWF31_7h5RLLWs3-6" edge="1" parent="1" source="qMF2qMWdaedG-muUvpXa-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;" target="qMF2qMWdaedG-muUvpXa-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qMF2qMWdaedG-muUvpXa-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="(классификатор)Типы операций&lt;div&gt;___________&lt;/div&gt;&lt;div&gt;ИД_Типа операции (ПК)&lt;/div&gt;&lt;div&gt;Название&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="520" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="z10HmtWF31_7h5RLLWs3-4" edge="1" parent="1" source="qMF2qMWdaedG-muUvpXa-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;" target="qMF2qMWdaedG-muUvpXa-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="z10HmtWF31_7h5RLLWs3-7" edge="1" parent="1" source="qMF2qMWdaedG-muUvpXa-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;endArrow=ERoneToMany;endFill=0;startArrow=ERmandOne;startFill=0;" target="qMF2qMWdaedG-muUvpXa-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="560" />
+              <mxPoint x="480" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qMF2qMWdaedG-muUvpXa-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="(классификатор) Категории.&lt;div&gt;_____________&lt;/div&gt;&lt;div&gt;ИД_Категории (ПК)&lt;/div&gt;&lt;div&gt;Тип операции (ВК)&lt;/div&gt;&lt;div&gt;Название (varchar 100 not null)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="840" y="440" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
