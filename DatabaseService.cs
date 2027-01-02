@@ -83,7 +83,7 @@ public class DatabaseService
             await using MySqlConnection connection = new MySqlConnection(_connectionString);
             await connection.OpenAsync(cancellationToken);
 
-            //string insertIncomeQuery = "INSERT INTO OPERATIONS"
+            string insertIncomeQuery = "INSERT INTO operations (account, operation_type, amount, category, name) VALUES @account, ";
         }
         catch(Exception exception)
         {
