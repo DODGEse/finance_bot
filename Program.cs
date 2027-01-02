@@ -50,16 +50,16 @@ namespace FinanceBot
             switch (messageText)
             {
                 case "/start":
-                    commandHandler.OnStartAsync(telegramBot, _dbService, chatID, username, cancellationToken);
+                    await commandHandler.OnStartAsync(telegramBot, _dbService, chatID, username, cancellationToken);
                     break;
                 case "+ Доход":
-                    commandHandler.OnIncomeAsync(telegramBot, _dbService, chatID, username, cancellationToken);
+                    await commandHandler.OnIncomeAsync(telegramBot, _dbService, chatID, username, cancellationToken);
                     break;
                 case "+ Расход":
-                    commandHandler.OnExpenseAsync(telegramBot, _dbService, chatID, username, cancellationToken);
+                    await commandHandler.OnExpenseAsync(telegramBot, _dbService, chatID, username, cancellationToken);
                     break;
                 case "Показать баланс":
-                    commandHandler.OnCheckAccountBalanceAsync(telegramBot, _dbService, chatID, cancellationToken);
+                    await commandHandler.OnCheckAccountBalanceAsync(telegramBot, _dbService, chatID, cancellationToken);
                     break;
             }
         }
